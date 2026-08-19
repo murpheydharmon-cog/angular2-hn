@@ -8,7 +8,7 @@
 
 - [x] 2.1 Inject `SavedStoriesService` into `ItemComponent` and expose the saved state and toggle handler to the template
 - [x] 2.2 Add the star control to `item.component.html` as a `<button>` with `aria-pressed` and a state-dependent `aria-label`, calling the handler with `preventDefault()`/`stopPropagation()` so it never triggers the story link
-- [x] 2.3 Style saved vs unsaved states in `item.component.scss` using the existing theme variables, and verify it against both light and night themes plus the palm/laptop subtext layouts
+- [x] 2.3 Style saved vs unsaved states in `item.component.scss` (filled/hollow glyph plus a distinct hover shade, since the theme engine's colors are only exposed through the global `theme` mixin, not component scope), and verify it against both light and night themes plus the palm/laptop subtext layouts
 
 ## 3. Saved stories page
 
