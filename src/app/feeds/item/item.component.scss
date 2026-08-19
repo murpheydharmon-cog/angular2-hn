@@ -66,3 +66,31 @@ p {
   .item-details {
     padding: 10px;
   }
+
+  .bookmark {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    float: right;
+    font-size: 17px;
+    line-height: 1;
+    margin-left: 10px;
+    padding: 2px 4px;
+    color: #a0a0a0;
+
+    &:hover {
+      color: #c25000;
+    }
+
+    &.saved {
+      color: #ff6600;
+
+      &:hover {
+        color: #b34700;
+      }
+    }
+
+    &:focus {
+      outline: 1px dotted currentColor;
+    }
+  }
