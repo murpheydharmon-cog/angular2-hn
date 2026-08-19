@@ -24,7 +24,7 @@ export class ItemComponent implements OnInit {
   ngOnInit() {}
 
   get hasUrl(): boolean {
-    return this.item.url.indexOf('http') === 0;
+    return typeof this.item.url === 'string' && this.item.url.indexOf('http') === 0;
   }
 
   get isSaved(): boolean {

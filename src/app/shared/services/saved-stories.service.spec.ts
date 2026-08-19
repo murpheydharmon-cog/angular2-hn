@@ -104,13 +104,21 @@ describe('SavedStoriesService', () => {
   it('drops stored entries that cannot be rendered as a story', () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([
       { title: 'no id', url: 'https://example.com/x' },
-      { id: 2, title: 'no url' },
+      null,
       makeStory(3)
     ]));
 
     const service = createService();
 
     expect(service.stories.map(story => story.id)).toEqual([3]);
+  });
+
+  it('keeps stored entries that have no url', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([{ id: 2, title: 'text post' }]));
+
+    const service = createService();
+
+    expect(service.stories.map(story => story.id)).toEqual([2]);
   });
 
   it('keeps bookmarks in memory when writing to storage fails', () => {

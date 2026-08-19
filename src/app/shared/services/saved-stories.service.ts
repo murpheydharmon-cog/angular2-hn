@@ -61,7 +61,7 @@ export class SavedStoriesService {
   }
 
   private isRenderableStory(story: Story): boolean {
-    return !!story && typeof story.id === 'number' && typeof story.url === 'string' && typeof story.title === 'string';
+    return !!story && typeof story.id === 'number' && typeof story.title === 'string';
   }
 
   private indexStories() {
