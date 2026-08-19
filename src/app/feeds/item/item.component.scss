@@ -78,12 +78,16 @@ p {
     padding: 2px 4px;
     color: #a0a0a0;
 
-    &.saved {
-      color: #ff6600;
-    }
-
     &:hover {
       color: #c25000;
+    }
+
+    &.saved {
+      color: #ff6600;
+
+      &:hover {
+        color: #b34700;
+      }
     }
 
     &:focus {

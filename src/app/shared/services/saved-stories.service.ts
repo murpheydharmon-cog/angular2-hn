@@ -54,10 +54,14 @@ export class SavedStoriesService {
       if (!Array.isArray(parsed)) {
         return [];
       }
-      return parsed.filter(story => story && typeof story.id === 'number');
+      return (parsed as Story[]).filter(story => this.isRenderableStory(story));
     } catch (error) {
       return [];
     }
+  }
+
+  private isRenderableStory(story: Story): boolean {
+    return !!story && typeof story.id === 'number' && typeof story.url === 'string' && typeof story.title === 'string';
   }
 
   private indexStories() {

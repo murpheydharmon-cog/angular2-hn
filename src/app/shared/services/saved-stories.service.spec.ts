@@ -9,6 +9,7 @@ function makeStory(id: number): Story {
   const story = new Story();
   story.id = id;
   story.title = `Story ${id}`;
+  story.url = `https://example.com/${id}`;
   return story;
 }
 
@@ -100,8 +101,12 @@ describe('SavedStoriesService', () => {
     expect(service.stories).toEqual([]);
   });
 
-  it('drops stored entries without a numeric id', () => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([{ title: 'no id' }, { id: 3 }]));
+  it('drops stored entries that cannot be rendered as a story', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([
+      { title: 'no id', url: 'https://example.com/x' },
+      { id: 2, title: 'no url' },
+      makeStory(3)
+    ]));
 
     const service = createService();
 
