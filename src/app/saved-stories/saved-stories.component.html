@@ -1,0 +1,11 @@
+<div class="main-content">
+  <p class="empty-state" *ngIf="items.length === 0">
+    You haven't saved any stories yet. Tap the ★ on a story to save it for later.
+  </p>
+
+  <ol *ngIf="items.length > 0" class="list-margin">
+    <li *ngFor="let item of items" class="post">
+      <item class="item-block" [item]="item"></item>
+    </li>
+  </ol>
+</div>

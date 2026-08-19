@@ -1,4 +1,14 @@
 <div [ngStyle]="{'margin-bottom': settings.listSpacing+'px'}">
+  <button
+    type="button"
+    class="bookmark"
+    [class.saved]="isSaved"
+    [attr.aria-pressed]="isSaved"
+    [attr.aria-label]="isSaved ? 'Remove ' + item.title + ' from saved stories' : 'Save ' + item.title + ' to saved stories'"
+    [attr.title]="isSaved ? 'Remove from saved stories' : 'Save story'"
+    (click)="toggleSaved($event)">
+    ★
+  </button>
   <p *ngIf="hasUrl">
     <a class="title" [ngStyle]="{'font-size': settings.titleFontSize+'px'}" href="{{item.url}}" [attr.target]="settings.openLinkInNewTab ? '_blank' : null" [attr.rel]="settings.openLinkInNewTab ? 'noopener' : null">
       {{item.title}}
